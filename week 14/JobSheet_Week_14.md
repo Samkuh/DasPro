@@ -48,14 +48,14 @@ public class Kafe_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/Samkuh/DasPro/blob/main/week%2014/Kafe_02.java)
+![Gambar Output Percobaan 1](/week%2014/Foto/kafe.PNG)
 
 * **Pertanyaan 1:** Apakah fungsi tanpa parameter selalu harus bertipe `void`? Jelaskan, lalu berikan satu contoh fungsi tanpa parameter yang mengembalikan nilai dalam konteks program kafe (misalnya `jumlahMenu()` yang mengembalikan nilai 6).
-* **Jawab:** Tidak, fungsi tanpa parameter tidak selalu harus bertipe void.
+    * **Jawab:** Tidak, fungsi tanpa parameter tidak selalu harus bertipe void.
 Tipe pengembalian (return type) sebuah fungsi bergantung pada apakah fungsi tersebut menghasilkan dan mengirimkan kembali sebuah nilai ke bagian program yang memanggilnya, bukan pada ada atau tidaknya parameter (input).
 
 * **Pertanyaan 2:** Panggil fungsi `Menu()` sebanyak tiga kali di dalam fungsi `main`, lalu jalankan program. Bandingkan dengan cara menampilkan daftar menu tiga kali dengan menulis langsung perintahnya di `main` tanpa fungsi: berapa baris kode yang harus ditulis pada masing-masing cara? Apa keuntungan menggunakan fungsi?
-* **Jawab:**
+    * **Jawab:**
   * Dengan fungsi:** di `main` cukup 3 baris (`Menu();` sebanyak 3 kali). Isi menu (8 baris `println`) hanya ditulis satu kali di dalam fungsi `Menu()`.
   * Tanpa fungsi:** 8 baris `println` harus ditulis ulang 3 kali di `main`, sehingga totalnya 24 baris.
   * Keuntungan fungsi:** kode lebih ringkas, tidak ada pengulangan penulisan (*reusable*), dan mudah dirawat, karena jika isi menu berubah cukup diubah
@@ -71,8 +71,8 @@ Tipe pengembalian (return type) sebuah fungsi bergantung pada apakah fungsi ters
         3. Program berpindah (melompat) ke definisi fungsi `Menu()`, lalu menjalankan semua `println` di dalamnya sehingga daftar menu tampil di layar.
         4. Setelah `}` penutup `Menu()`, program kembali ke `main` pada baris setelah pemanggilan.
         5. Tidak ada baris lagi di `main`, sehingga program selesai.
-
-      Urutan penulisan tidak memengaruhi eksekusi karena compiler Java membaca seluruh isi class terlebih dahulu dan mengenali semua fungsi yang ada. Eksekusi selalu dimulai dari `main`, dan fungsi lain hanya berjalan ketika dipanggil, bukan berdasarkan urutan penulisannya.
+Urutan penulisan tidak memengaruhi eksekusi karena compiler Java membaca seluruh isi class terlebih dahulu dan mengenali semua fungsi yang ada. Eksekusi
+      selalu dimulai dari `main`, dan fungsi lain hanya berjalan ketika dipanggil, bukan berdasarkan urutan penulisannya.
 
 
 ### Percobaan 2: Membuat Fungsi Dengan Parameter
