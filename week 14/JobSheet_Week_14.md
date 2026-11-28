@@ -48,55 +48,18 @@ public class Kafe_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/week%2014/Foto/Kafe_02.PNG)
+![Gambar Output Percobaan 1](/Samkuh/DasPro/blob/main/week%2014/Kafe_02.java)
 
 * **Pertanyaan 1:** Apakah fungsi tanpa parameter selalu harus bertipe `void`? Jelaskan, lalu berikan satu contoh fungsi tanpa parameter yang mengembalikan nilai dalam konteks program kafe (misalnya `jumlahMenu()` yang mengembalikan nilai 6).
-    * **Jawab:** Tidak. Tipe kembalian (`void` atau bukan) tidak ada hubungannya dengan ada atau tidaknya parameter. Fungsi tanpa parameter boleh bertipe `int`, `double`, `String`, dan sebagainya, selama fungsi tersebut diakhiri dengan `return` yang sesuai tipenya. Contoh:
-```java
-
-public static int jumlahMenu() {
-    return 6;
-}
-
-```
-      Pemanggilannya: `int jumlah = jumlahMenu();`, maka variabel `jumlah` berisi 6.
+* **Jawab:** Tidak, fungsi tanpa parameter tidak selalu harus bertipe void.
+Tipe pengembalian (return type) sebuah fungsi bergantung pada apakah fungsi tersebut menghasilkan dan mengirimkan kembali sebuah nilai ke bagian program yang memanggilnya, bukan pada ada atau tidaknya parameter (input).
 
 * **Pertanyaan 2:** Panggil fungsi `Menu()` sebanyak tiga kali di dalam fungsi `main`, lalu jalankan program. Bandingkan dengan cara menampilkan daftar menu tiga kali dengan menulis langsung perintahnya di `main` tanpa fungsi: berapa baris kode yang harus ditulis pada masing-masing cara? Apa keuntungan menggunakan fungsi?
-
-* **Setelah Modifikasi**
-```java
-
-public class Kafe_02 {
-
-    public static void main(String[] args) {
-        Menu();
-        Menu();
-        Menu();
-    }
-
-    public static void Menu() {
-        System.out.println("---- MENU RESTO KAFE ----");
-        System.out.println("1. Kopi Hitam - Rp. 15.000");
-        System.out.println("2. Cappuccino - Rp. 20.000");
-        System.out.println("3. Latte - Rp. 22.000");
-        System.out.println("4. Teh Tarik - Rp. 12.000");
-        System.out.println("5. Roti Bakar - Rp. 10.000");
-        System.out.println("6. Mie Goreng - Rp. 18.000");
-        System.out.println("---------------------------");
-    }
-}
-
-```
-
-#### Hasil Running / Screenshot Output
-Berikut adalah contoh tampilan *output* setelah program dijalankan:
-
-![Gambar Output Percobaan 1](/week%2014/Foto/Kafe_02_02.PNG)
-
-    * **Jawab:**
-        * **Dengan fungsi:** di `main` cukup 3 baris (`Menu();` sebanyak 3 kali). Isi menu (8 baris `println`) hanya ditulis satu kali di dalam fungsi `Menu()`.
-        * **Tanpa fungsi:** 8 baris `println` harus ditulis ulang 3 kali di `main`, sehingga totalnya 24 baris.
-        * **Keuntungan fungsi:** kode lebih ringkas, tidak ada pengulangan penulisan (*reusable*), dan mudah dirawat, karena jika isi menu berubah cukup diubah di satu tempat saja.
+* **Jawab:**
+  * Dengan fungsi:** di `main` cukup 3 baris (`Menu();` sebanyak 3 kali). Isi menu (8 baris `println`) hanya ditulis satu kali di dalam fungsi `Menu()`.
+  * Tanpa fungsi:** 8 baris `println` harus ditulis ulang 3 kali di `main`, sehingga totalnya 24 baris.
+  * Keuntungan fungsi:** kode lebih ringkas, tidak ada pengulangan penulisan (*reusable*), dan mudah dirawat, karena jika isi menu berubah cukup diubah
+         di satu tempat saja.
 
 * **Pertanyaan 3:** Hapus kata kunci `static` pada fungsi `Menu()`, lalu kompilasi program. Pesan *error* apa yang muncul? Jelaskan mengapa *error* tersebut terjadi.
     * **Jawab:** Muncul pesan *error*: `non-static method Menu() cannot be referenced from a static context`. Hal ini terjadi karena `main` bersifat `static` (berjalan tanpa membuat objek), sedangkan `Menu()` yang tidak `static` adalah milik objek. Fungsi non-static hanya bisa dipanggil lewat objek (instance) dari class tersebut, sehingga `main` tidak bisa memanggilnya secara langsung.
