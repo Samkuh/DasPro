@@ -414,7 +414,7 @@ public class Kafe_3_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 3](/week%2014/Foto/Kafe_3_02_01.PNG)
+![Gambar Output Percobaan 3](/week%2014/Foto/kafe_03_01.PNG)
 
 * **Pertanyaan 4:** Buat fungsi baru `hitungDiskon(int total, String kodePromo, boolean isMember)` yang mengembalikan nominal diskon (kode promo "DISKON50" = 50%, "DISKON30" = 30%, selain itu tampilkan "Kode promo invalid"; member mendapat tambahan 10%; `main` menampilkan total harga, besar diskon, dan total yang harus dibayar).
     * **Jawab:** Fungsi `hitungDiskon` sudah dibuat pada kode "Setelah Modifikasi" di atas. Contoh: pesan Kopi Hitam 2 porsi dan Latte 1 porsi (total Rp. 52.000), kode promo `DISKON50`, dan member, maka diskon = 26.000 + 5.200 = Rp. 31.200 (sesuai rumus `total * persen / 100`), sehingga total bayar = Rp. 20.800.
@@ -446,7 +446,7 @@ public class PengunjungKafe_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan. Terlihat bahwa jumlah argumen yang dikirim bisa berbeda-beda (3, 1, dan 4 argumen), dan fungsi tetap dapat menampilkan semuanya:
 
-![Gambar Output Percobaan 4](/week%2014/Foto/PengunjungKafe_02.PNG)
+![Gambar Output Percobaan 4](/week%2014/Foto/Pengunjung_kafe.PNG)
 
 * **Pertanyaan 1:** Jelaskan arti penulisan parameter `String... namaPengunjung` pada Percobaan 4. Berapa banyak argumen yang boleh dikirim ke fungsi tersebut? Buktikan dengan memanggil `daftarPengunjung()` tanpa argumen: apakah program *error* saat kompilasi, *error* saat dijalankan, atau tetap berjalan? Bagaimana outputnya?
     * **Jawab:** Penulisan `String... namaPengunjung` adalah *varargs* (*variable-length arguments*), artinya fungsi dapat menerima **nol atau lebih** argumen bertipe `String`. Jumlah argumen yang boleh dikirim tidak dibatasi (0, 1, 2, dan seterusnya). Jika dipanggil `daftarPengunjung()` tanpa argumen, program **tidak error** (baik saat kompilasi maupun saat dijalankan) dan tetap berjalan. Outputnya hanya judul `Daftar Nama Pengunjung:` tanpa nama apa pun, karena `namaPengunjung.length` bernilai 0 sehingga perulangan tidak dijalankan.
@@ -455,6 +455,7 @@ Berikut adalah contoh tampilan *output* setelah program dijalankan. Terlihat bah
    *  a. Modifikasi fungsi `daftarPengunjung` menggunakan perulangan for-each.
    *  b. Jalankan pemanggilan pada potongan kode berikut:
       `String[] tamu = {"Ali", "Budi", "Citra"}; daftarPengunjung(tamu);`
+    * **Jawab:** Fungsi dapat dimodifikasi dengan perulangan for-each (`for (String nama : namaPengunjung)`) dan dapat dipanggil dengan mengirim array `String[] tamu` secara langsung. Hal ini membuktikan bahwa parameter varargs sebenarnya adalah array di dalam fungsi. Varargs hanyalah penulisan yang lebih praktis, karena pemanggil boleh mengirim argumen satu per satu (Java otomatis membungkusnya menjadi array) atau langsung berupa array.
 
 * **Setelah Modifikasi**
 ```java
@@ -486,13 +487,17 @@ Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
 ![Gambar Output Percobaan 4](/week%2014/Foto/PengunjungKafe_02_02.PNG)
 
-    * **Jawab:** Fungsi dapat dimodifikasi dengan perulangan for-each (`for (String nama : namaPengunjung)`) dan dapat dipanggil dengan mengirim array `String[] tamu` secara langsung. Hal ini membuktikan bahwa parameter varargs sebenarnya adalah **array** di dalam fungsi. Varargs hanyalah penulisan yang lebih praktis, karena pemanggil boleh mengirim argumen satu per satu (Java otomatis membungkusnya menjadi array) atau langsung berupa array.
 
 * **Pertanyaan 3:** Ubah fungsi menjadi `daftarPengunjung(int nomorMeja, String... namaPengunjung)` sehingga dapat menampilkan nomor meja beserta daftar pengunjungnya. Kemudian coba ubah deklarasinya menjadi kedua bentuk berikut, lalu kompilasi:
    *  a. `(String... namaPengunjung, int nomorMeja)`
    *  b. `(String... namaPengunjung, int... nomorMeja)`
 Berdasarkan hasilnya, sebutkan dua aturan penulisan parameter varargs di Java.
-
+     * **Jawab:**
+        * Bentuk a. `(String... namaPengunjung, int nomorMeja)` : *error* `varargs parameter must be the last parameter`.
+        * Bentuk b. `(String... namaPengunjung, int... nomorMeja)` : *error* yang sama, `varargs parameter must be the last parameter`.
+        * Dua aturan penulisan varargs di Java: `(1)` parameter varargs harus berada di posisi paling akhir dalam daftar parameter, dan `(2)` dalam satu
+          fungsi `hanya boleh ada satu` parameter varargs.
+          
 * **Setelah Modifikasi**
 ```java
 
@@ -520,11 +525,6 @@ public class PengunjungKafe_02 {
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
 ![Gambar Output Percobaan 4](/week%2014/Foto/PengunjungKafe_02_03.PNG)
-
-    * **Jawab:**
-        * Bentuk a. `(String... namaPengunjung, int nomorMeja)` : *error* `varargs parameter must be the last parameter`.
-        * Bentuk b. `(String... namaPengunjung, int... nomorMeja)` : *error* yang sama, `varargs parameter must be the last parameter`.
-        * **Dua aturan penulisan varargs di Java:** (1) parameter varargs **harus berada di posisi paling akhir** dalam daftar parameter, dan (2) dalam satu fungsi **hanya boleh ada satu** parameter varargs.
 
 * **Pertanyaan 4:** Buat fungsi `hitungTotalBelanja(int... harga)` yang mengembalikan jumlah seluruh harga yang dikirimkan. Uji fungsi tersebut dengan 1, 3, dan 5 argumen, lalu tampilkan hasilnya di fungsi `main`.
 
