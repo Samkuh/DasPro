@@ -485,7 +485,7 @@ public class PengunjungKafe_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 4](/week%2014/Foto/PengunjungKafe_02_02.PNG)
+![Gambar Output Percobaan 4](/week%2014/Foto/Pengunjung_kafe_01.PNG)
 
 
 * **Pertanyaan 3:** Ubah fungsi menjadi `daftarPengunjung(int nomorMeja, String... namaPengunjung)` sehingga dapat menampilkan nomor meja beserta daftar pengunjungnya. Kemudian coba ubah deklarasinya menjadi kedua bentuk berikut, lalu kompilasi:
@@ -524,7 +524,7 @@ public class PengunjungKafe_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 4](/week%2014/Foto/PengunjungKafe_02_03.PNG)
+![Gambar Output Percobaan 4](/week%2014/Foto/Pengunjung_kafe_02.PNG)
 
 * **Pertanyaan 4:** Buat fungsi `hitungTotalBelanja(int... harga)` yang mengembalikan jumlah seluruh harga yang dikirimkan. Uji fungsi tersebut dengan 1, 3, dan 5 argumen, lalu tampilkan hasilnya di fungsi `main`.
 
@@ -553,7 +553,7 @@ public class TotalBelanja_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan (15.000, 57.000, dan 79.000):
 
-![Gambar Output Percobaan 4](/week%2014/Foto/TotalBelanja_02.PNG)
+![Gambar Output Percobaan 4](/week%2014/Foto/Pengunjung_kafe_03.PNG)
 
 
 ### Percobaan 5: Pembuatan Kode Program dengan Fungsi versus Tanpa Fungsi
