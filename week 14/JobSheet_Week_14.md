@@ -738,7 +738,7 @@ public class HitungBalok_02 {
 ```
 
 #### Output Yang Dihasilkan
-![Gambar Output Percobaan 5](/week%2014/Foto/HitungBalok_02_02.PNG)
+![Gambar Output Percobaan 5](/week%2014/Foto/Hitung_Blok_01.PNG)
 
 
 ## 3: TUGAS
@@ -865,7 +865,7 @@ public class KubusLimas_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Tugas 1](/week%2014/Foto/KubusLimas_02.PNG)
+![Gambar Output Tugas 1](/week%2014/Foto/Kubus_limas.PNG)
 
 
 ### Tugas 2: Bank Sampah
@@ -958,7 +958,7 @@ public class BankSampah_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Tugas 2](/week%2014/Foto/BankSampah_02.PNG)
+![Gambar Output Tugas 2](/week%2014/Foto/Bank_sampah.PNG)
 
 
 ### Tugas 3: Rekap Laundry Pak Rudi
@@ -1140,7 +1140,12 @@ public class RekapLaundry_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Tugas 3a](/week%2014/Foto/RekapLaundry_02.PNG)
+![Gambar Output Tugas 3a](/week%2014/Foto/rekap_laundry_A_01.PNG)
+
+#### Hasil Running / Screenshot Output
+Berikut adalah contoh tampilan *output* setelah program dijalankan:
+
+![Gambar Output Tugas 3a](/week%2014/Foto/rekap_laundry_A_02.PNG)
 
 #### 3 (b) Kode Program Java (Jumlah Layanan dan Hari dari Input)
 ```java
@@ -1339,7 +1344,12 @@ public class RekapLaundry_B_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Tugas 3b](/week%2014/Foto/RekapLaundry_B_02.PNG)
+![Gambar Output Tugas 3b](/week%2014/Foto/rekap_laundry_B_01.PNG)
+
+#### Hasil Running / Screenshot Output
+Berikut adalah contoh tampilan *output* setelah program dijalankan:
+
+![Gambar Output Tugas 3b](/week%2014/Foto/rekap_laundry_B_02.PNG)
 
 #### KESIMPULAN
 
