@@ -197,7 +197,7 @@ public class Kafe_2_02 {
 #### Hasil Running / Screenshot Output (Budi, member, pukul 15)
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 2](/week%2014/Foto/Kafe_2_02_01.PNG)
+![Gambar Output Percobaan 2](/week%2014/Foto/kafe_02_01.PNG)
 
 * **Pertanyaan 5:** Perhatikan potongan kode berikut. Tuliskan output yang dihasilkan, lalu jelaskan mengapa perubahan nilai `nama` di dalam fungsi `ubahNama()` tidak memengaruhi variabel `nama` di fungsi `main`. Berdasarkan hasil tersebut, apakah parameter sama dengan variabel di `main`? Jelaskan.
     * **Jawab:** Output yang dihasilkan : Di dalam fungsi: Tamu. Di main: Andi
@@ -280,36 +280,42 @@ public class Kafe_3_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 3](/week%2014/Foto/Kafe_3_02.PNG)
+![Gambar Output Percobaan 3](/week%2014/Foto/kafe_03.PNG)
 
-* **Pertanyaan 1:** Sebutkan tipe data nilai kembalian dan parameter fungsi `hitungTotalHarga02` serta arti masing-masing parameter dalam konteks program kafe. Bandingkan dengan fungsi `Menu()` yang bertipe `void`. Kapan suatu fungsi membutuhkan nilai kembalian dan kapan tidak?
+* **Pertanyaan 1:** Sebutkan tipe data nilai kembalian dan parameter fungsi `hitungTotalHarga02` serta arti masing-masing parameter dalam konteks program
+  kafe. Bandingkan dengan fungsi `Menu()` yang bertipe `void`. Kapan suatu fungsi membutuhkan nilai kembalian dan kapan tidak?
     * **Jawab:**
         * Tipe data nilai kembalian: `int` (total harga dalam rupiah).
-        * Parameter `int pilihanMenu`: nomor menu yang dipilih pelanggan (1 - 6), dipakai untuk mengambil harga dari array `hargaItems` (indeks `pilihanMenu - 1`).
+        * Parameter `int pilihanMenu`: nomor menu yang dipilih pelanggan (1 - 6), dipakai untuk mengambil harga dari array `hargaItems` (indeks `pilihanMenu -
+          1`).
         * Parameter `int banyakItem`: jumlah porsi yang dipesan, sebagai pengali harga.
         * `Menu()` bertipe `void` karena tugasnya hanya menampilkan daftar menu ke layar dan tidak menghasilkan nilai untuk dipakai pemanggil.
-        * Fungsi **membutuhkan nilai kembalian** jika hasilnya akan dipakai lagi oleh pemanggil (disimpan ke variabel, dihitung lanjut, atau dibandingkan), seperti `totalBayar`. Fungsi **tidak membutuhkannya** (`void`) jika hanya menjalankan aksi, misalnya mencetak tampilan.
+        * Fungsi `membutuhkan nilai kembalian` jika hasilnya akan dipakai lagi oleh pemanggil (disimpan ke variabel, dihitung lanjut, atau dibandingkan),
+          seperti `totalBayar`. Fungsi `tidak membutuhkannya` (`void`) jika hanya menjalankan aksi, misalnya mencetak tampilan.
 
 * **Pertanyaan 2:** Lakukan dua percobaan berikut, lalu bandingkan hasilnya:
    *  a. Panggil `hitungTotalHarga02` tanpa menyimpan nilai kembaliannya ke variabel `totalBayar`.
    *  b. Hapus baris `return hargaTotal;` lalu kompilasi.
-Mana yang menimbulkan *error* dan mana yang tidak? Apa yang dapat disimpulkan tentang aturan penggunaan `return`?
+    Mana yang menimbulkan *error* dan mana yang tidak? Apa yang dapat disimpulkan tentang aturan penggunaan `return`?
     * **Jawab:**
-        * **Percobaan a** (`hitungTotalHarga02(pilihanMenu, banyakItem);` tanpa disimpan): **tidak error**. Program tetap berjalan, namun nilai kembaliannya dibuang sehingga tidak bisa ditampilkan.
-        * **Percobaan b** (hapus `return hargaTotal;`): **error** `missing return statement`, karena fungsi bertipe `int` wajib mengembalikan nilai `int`.
-        * **Kesimpulan:** fungsi yang bertipe selain `void` wajib memiliki `return` dengan tipe yang sesuai di setiap jalur eksekusinya, sedangkan pemanggil boleh saja mengabaikan nilai kembaliannya.
+        * Percobaan a (`hitungTotalHarga02(pilihanMenu, banyakItem);` tanpa disimpan): **tidak error**. Program tetap berjalan, namun nilai kembaliannya
+          dibuang sehingga tidak bisa ditampilkan.
+        * Percobaan b (hapus `return hargaTotal;`): **error** `missing return statement`, karena fungsi bertipe `int` wajib mengembalikan nilai `int`.
+        * Kesimpulan: fungsi yang bertipe selain `void` wajib memiliki `return` dengan tipe yang sesuai di setiap jalur eksekusinya, sedangkan pemanggil boleh
+          saja mengabaikan nilai kembaliannya.
 
 * **Pertanyaan 3:** Jalankan program lalu masukkan nomor menu 7, kemudian 0. *Error* apa yang muncul dan apa penyebabnya? Selanjutnya, modifikasi program agar:
    *  a. pengguna dapat memesan lebih dari satu jenis menu (misalnya menu 1 dan 3 sekaligus) dan program menampilkan total keseluruhan pesanan;
    *  b. nomor menu di luar 1 sampai 6 ditolak dengan pesan "Menu tidak tersedia".
-    * **Jawab:** Saat memasukkan nomor menu 7 muncul `ArrayIndexOutOfBoundsException: Index 6 out of bounds for length 6`, dan saat memasukkan 0 muncul `ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 6`. Penyebabnya, array `hargaItems` hanya punya indeks 0 sampai 5, sedangkan nomor 7 diakses sebagai indeks 6 dan nomor 0 sebagai indeks -1, sehingga keduanya di luar batas array.
-
-#### Hasil Running / Screenshot Output (error)
-![Gambar Output Percobaan 3](/week%2014/Foto/Kafe_3_02_Error.PNG)
-
+    
+    * **Jawab:** Saat memasukkan nomor menu 7 muncul `ArrayIndexOutOfBoundsException: Index 6 out of bounds for length 6`, dan saat memasukkan 0 muncul
+      `ArrayIndexOutOfBoundsException: Index -1 out of bounds for length 6`. Penyebabnya, array `hargaItems` hanya punya indeks 0 sampai 5, sedangkan nomor 7
+      diakses sebagai indeks 6 dan nomor 0 sebagai indeks -1, sehingga keduanya di luar batas array.
+      
 * **Setelah Modifikasi (soal 3 dan 4)**
 
 Pada modifikasi ini ditambahkan juga fungsi `hitungDiskon` (soal 4). Diskon member (10%) dijumlahkan dengan diskon kode promo, dan perhitungan ditulis sebagai `total * persen / 100` (perkalian dahulu, baru pembagian) agar hasil pada tipe `int` tidak terpotong menjadi 0.
+
 ```java
 
 import java.util.Scanner;
