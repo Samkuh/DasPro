@@ -48,55 +48,18 @@ public class Kafe_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/week%2014/Foto/Kafe_02.PNG)
+![Gambar Output Percobaan 1](/week%2014/Foto/kafe.PNG)
 
 * **Pertanyaan 1:** Apakah fungsi tanpa parameter selalu harus bertipe `void`? Jelaskan, lalu berikan satu contoh fungsi tanpa parameter yang mengembalikan nilai dalam konteks program kafe (misalnya `jumlahMenu()` yang mengembalikan nilai 6).
-    * **Jawab:** Tidak. Tipe kembalian (`void` atau bukan) tidak ada hubungannya dengan ada atau tidaknya parameter. Fungsi tanpa parameter boleh bertipe `int`, `double`, `String`, dan sebagainya, selama fungsi tersebut diakhiri dengan `return` yang sesuai tipenya. Contoh:
-```java
-
-public static int jumlahMenu() {
-    return 6;
-}
-
-```
-      Pemanggilannya: `int jumlah = jumlahMenu();`, maka variabel `jumlah` berisi 6.
+    * **Jawab:** Tidak, fungsi tanpa parameter tidak selalu harus bertipe void.
+Tipe pengembalian (return type) sebuah fungsi bergantung pada apakah fungsi tersebut menghasilkan dan mengirimkan kembali sebuah nilai ke bagian program yang memanggilnya, bukan pada ada atau tidaknya parameter (input).
 
 * **Pertanyaan 2:** Panggil fungsi `Menu()` sebanyak tiga kali di dalam fungsi `main`, lalu jalankan program. Bandingkan dengan cara menampilkan daftar menu tiga kali dengan menulis langsung perintahnya di `main` tanpa fungsi: berapa baris kode yang harus ditulis pada masing-masing cara? Apa keuntungan menggunakan fungsi?
-
-* **Setelah Modifikasi**
-```java
-
-public class Kafe_02 {
-
-    public static void main(String[] args) {
-        Menu();
-        Menu();
-        Menu();
-    }
-
-    public static void Menu() {
-        System.out.println("---- MENU RESTO KAFE ----");
-        System.out.println("1. Kopi Hitam - Rp. 15.000");
-        System.out.println("2. Cappuccino - Rp. 20.000");
-        System.out.println("3. Latte - Rp. 22.000");
-        System.out.println("4. Teh Tarik - Rp. 12.000");
-        System.out.println("5. Roti Bakar - Rp. 10.000");
-        System.out.println("6. Mie Goreng - Rp. 18.000");
-        System.out.println("---------------------------");
-    }
-}
-
-```
-
-#### Hasil Running / Screenshot Output
-Berikut adalah contoh tampilan *output* setelah program dijalankan:
-
-![Gambar Output Percobaan 1](/week%2014/Foto/Kafe_02_02.PNG)
-
     * **Jawab:**
-        * **Dengan fungsi:** di `main` cukup 3 baris (`Menu();` sebanyak 3 kali). Isi menu (8 baris `println`) hanya ditulis satu kali di dalam fungsi `Menu()`.
-        * **Tanpa fungsi:** 8 baris `println` harus ditulis ulang 3 kali di `main`, sehingga totalnya 24 baris.
-        * **Keuntungan fungsi:** kode lebih ringkas, tidak ada pengulangan penulisan (*reusable*), dan mudah dirawat, karena jika isi menu berubah cukup diubah di satu tempat saja.
+  * Dengan fungsi:** di `main` cukup 3 baris (`Menu();` sebanyak 3 kali). Isi menu (8 baris `println`) hanya ditulis satu kali di dalam fungsi `Menu()`.
+  * Tanpa fungsi:** 8 baris `println` harus ditulis ulang 3 kali di `main`, sehingga totalnya 24 baris.
+  * Keuntungan fungsi:** kode lebih ringkas, tidak ada pengulangan penulisan (*reusable*), dan mudah dirawat, karena jika isi menu berubah cukup diubah
+         di satu tempat saja.
 
 * **Pertanyaan 3:** Hapus kata kunci `static` pada fungsi `Menu()`, lalu kompilasi program. Pesan *error* apa yang muncul? Jelaskan mengapa *error* tersebut terjadi.
     * **Jawab:** Muncul pesan *error*: `non-static method Menu() cannot be referenced from a static context`. Hal ini terjadi karena `main` bersifat `static` (berjalan tanpa membuat objek), sedangkan `Menu()` yang tidak `static` adalah milik objek. Fungsi non-static hanya bisa dipanggil lewat objek (instance) dari class tersebut, sehingga `main` tidak bisa memanggilnya secara langsung.
@@ -108,8 +71,8 @@ Berikut adalah contoh tampilan *output* setelah program dijalankan:
         3. Program berpindah (melompat) ke definisi fungsi `Menu()`, lalu menjalankan semua `println` di dalamnya sehingga daftar menu tampil di layar.
         4. Setelah `}` penutup `Menu()`, program kembali ke `main` pada baris setelah pemanggilan.
         5. Tidak ada baris lagi di `main`, sehingga program selesai.
-
-      Urutan penulisan tidak memengaruhi eksekusi karena compiler Java membaca seluruh isi class terlebih dahulu dan mengenali semua fungsi yang ada. Eksekusi selalu dimulai dari `main`, dan fungsi lain hanya berjalan ketika dipanggil, bukan berdasarkan urutan penulisannya.
+Urutan penulisan tidak memengaruhi eksekusi karena compiler Java membaca seluruh isi class terlebih dahulu dan mengenali semua fungsi yang ada. Eksekusi
+      selalu dimulai dari `main`, dan fungsi lain hanya berjalan ketika dipanggil, bukan berdasarkan urutan penulisannya.
 
 
 ### Percobaan 2: Membuat Fungsi Dengan Parameter
@@ -147,34 +110,37 @@ public class Kafe_2_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 2](/week%2014/Foto/Kafe_2_02.PNG)
+![Gambar Output Percobaan 2](/week%2014/Foto/kafe_02.PNG)
 
 Setelah pemanggilan diubah menjadi `Menu("Budi", false)`:
-
-![Gambar Output Percobaan 2](/week%2014/Foto/Kafe_2_02_Budi.PNG)
+ * Maka akan menghasilkan output selamat datang budi, tanpa ada output yang menandakan budi mendapatkan diskon karena budi bukan member
 
 * **Pertanyaan 1:** Apakah kegunaan parameter di dalam fungsi? Jelaskan dengan mengacu pada parameter `namaPelanggan` dan `isMember` pada fungsi `Menu()`: bagaimana nilai yang dikirim dari `main` memengaruhi output? Bandingkan hasil `Menu("Andi", true)` dan `Menu("Budi", false)` pada langkah 4.
-    * **Jawab:** Parameter berfungsi untuk menerima data dari luar fungsi sehingga satu fungsi dapat menghasilkan output yang berbeda-beda sesuai data yang dikirim, tanpa harus menulis ulang fungsinya.
-        * `Menu("Andi", true)`: tampil "Selamat Datang. Andi!" dan pesan "Anda Adalah Member. Dapatkan diskon 10%...", lalu daftar menu.
-        * `Menu("Budi", false)`: tampil "Selamat Datang. Budi!" tanpa pesan member (karena `if (isMember)` bernilai false), lalu daftar menu.
-
-      Jadi `namaPelanggan` menentukan nama yang disapa, dan `isMember` menentukan apakah pesan diskon member ditampilkan.
+    * **Jawab:** Parameter berfungsi untuk menerima data dari luar fungsi sehingga satu fungsi dapat menghasilkan output yang berbeda-beda sesuai data yang
+      dikirim, tanpa harus menulis ulang fungsinya. `Menu("Andi", true)`: tampil "Selamat Datang. Andi!" dan pesan "Anda Adalah Member. Dapatkan diskon
+      10%...", lalu daftar menu. `Menu("Budi", false)`: tampil "Selamat Datang. Budi!" tanpa pesan member (karena `if (isMember)` bernilai false), lalu daftar
+      menu. Jadi `namaPelanggan` menentukan nama yang disapa, dan `isMember` menentukan apakah pesan diskon member ditampilkan.
 
 * **Pertanyaan 2:** Jelaskan perbedaan antara parameter dan argumen dengan menunjuk langsung pada deklarasi `Menu(String namaPelanggan, boolean isMember)` dan pemanggilan `Menu("Andi", true)`.
     * **Jawab:**
-        * **Parameter** adalah variabel yang dideklarasikan pada definisi fungsi, yaitu `String namaPelanggan` dan `boolean isMember` pada `Menu(String namaPelanggan, boolean isMember)`. Parameter berfungsi sebagai "wadah" penerima nilai.
-        * **Argumen** adalah nilai nyata yang dikirim saat fungsi dipanggil, yaitu `"Andi"` dan `true` pada `Menu("Andi", true)`. Argumen `"Andi"` masuk ke parameter `namaPelanggan`, dan `true` masuk ke `isMember`.
+     * Parameter adalah variabel yang dideklarasikan pada definisi fungsi, yaitu `String namaPelanggan` dan `boolean isMember` pada `Menu(String
+       namaPelanggan, boolean isMember)`. Parameter berfungsi sebagai "wadah" penerima nilai.
+     * Argumen adalah nilai nyata yang dikirim saat fungsi dipanggil, yaitu `"Andi"` dan `true` pada `Menu("Andi", true)`. Argumen `"Andi"` masuk ke parameter
+       `namaPelanggan`, dan `true` masuk ke `isMember`.
 
 * **Pertanyaan 3:** Coba dua pemanggilan berikut secara bergantian: `Menu()` dan `Menu(true, "Andi")`. Tuliskan pesan *error* yang muncul untuk masing-masing pemanggilan. Berdasarkan kedua *error* tersebut, aturan apa saja yang harus dipenuhi argumen ketika memanggil sebuah fungsi?
     * **Jawab:**
-        * `Menu()` : *error* `method Menu in class Kafe_2_02 cannot be applied to given types; required: String,boolean; found: no arguments; reason: actual and formal argument lists differ in length`. Penyebabnya jumlah argumen tidak sesuai.
-        * `Menu(true, "Andi")` : *error* `incompatible types: boolean cannot be converted to String`. Penyebabnya urutan/tipe argumen tidak sesuai dengan parameter.
-
-      Aturan yang harus dipenuhi argumen: (1) **jumlah** argumen harus sama dengan jumlah parameter, (2) **tipe data** tiap argumen harus sesuai dengan tipe parameter, dan (3) **urutan** argumen harus sama dengan urutan parameter.
+      * `Menu()` : *error* `method Menu in class Kafe_2_02 cannot be applied to given types; required: String,boolean; found: no arguments; reason: actual and
+        formal argument lists differ in length`. Penyebabnya jumlah argumen tidak sesuai.
+      * `Menu(true, "Andi")` : *error* `incompatible types: boolean cannot be converted to String`. Penyebabnya urutan/tipe argumen tidak sesuai dengan
+        parameter. Aturan yang harus dipenuhi argumen: (1) jumlah argumen harus sama dengan jumlah parameter, (2) tipe data tiap argumen harus sesuai dengan
+        tipe parameter, dan (3) urutan argumen harus sama dengan urutan parameter.
 
 * **Pertanyaan 4:** Modifikasi program sebagai berikut:
-   *  a. Tambahkan parameter `jamKunjung` (int) pada fungsi `Menu()`. Jika `jamKunjung` bernilai 14 sampai 16, tampilkan pesan "Happy Hour! Diskon 20% untuk semua minuman".
-   *  b. Ubah fungsi `main` agar nama pelanggan, status member (y/n), dan jam kunjung dibaca dari *keyboard* menggunakan `Scanner`, lalu dikirim sebagai argumen ke `Menu()`.
+   *  a. Tambahkan parameter `jamKunjung` (int) pada fungsi `Menu()`. Jika `jamKunjung` bernilai 14 sampai 16, tampilkan pesan "Happy Hour! Diskon 20% untuk
+      semua minuman".
+   *  b. Ubah fungsi `main` agar nama pelanggan, status member (y/n), dan jam kunjung dibaca dari *keyboard* menggunakan `Scanner`, lalu dikirim sebagai
+      argumen ke `Menu()`.
    *  c. Uji program untuk pelanggan "Budi" yang merupakan member dan datang pukul 15.
 
 * **Setelah Modifikasi**
@@ -234,6 +200,12 @@ Berikut adalah contoh tampilan *output* setelah program dijalankan:
 ![Gambar Output Percobaan 2](/week%2014/Foto/Kafe_2_02_01.PNG)
 
 * **Pertanyaan 5:** Perhatikan potongan kode berikut. Tuliskan output yang dihasilkan, lalu jelaskan mengapa perubahan nilai `nama` di dalam fungsi `ubahNama()` tidak memengaruhi variabel `nama` di fungsi `main`. Berdasarkan hasil tersebut, apakah parameter sama dengan variabel di `main`? Jelaskan.
+    * **Jawab:** Output yang dihasilkan : Di dalam fungsi: Tamu. Di main: Andi
+ * Perubahan tidak memengaruhi `main` karena Java menggunakan *pass by value*: saat `ubahNama(nama)` dipanggil, yang dikirim adalah **salinan** nilai dari
+   variabel `nama` di `main`. Parameter `nama` di `ubahNama()` adalah variabel lokal yang berbeda, hanya berlaku di dalam fungsi tersebut. Mengubah salinan
+   tidak mengubah variabel aslinya. Jadi parameter **tidak sama** dengan variabel di `main`; keduanya hanya kebetulan bernama sama, tetapi merupakan dua
+   variabel terpisah dengan lingkup (*scope*) masing-masing.
+  
 ```java
 
 public static void ubahNama(String nama) {
@@ -248,12 +220,6 @@ public static void main(String[] args) {
 }
 
 ```
-    * **Jawab:** Output yang dihasilkan:
-```
-Di dalam fungsi: Tamu
-Di main: Andi
-```
-      Perubahan tidak memengaruhi `main` karena Java menggunakan *pass by value*: saat `ubahNama(nama)` dipanggil, yang dikirim adalah **salinan** nilai dari variabel `nama` di `main`. Parameter `nama` di `ubahNama()` adalah variabel lokal yang berbeda, hanya berlaku di dalam fungsi tersebut. Mengubah salinan tidak mengubah variabel aslinya. Jadi parameter **tidak sama** dengan variabel di `main`; keduanya hanya kebetulan bernama sama, tetapi merupakan dua variabel terpisah dengan lingkup (*scope*) masing-masing.
 
 
 ### Percobaan 3: Membuat Fungsi dengan Nilai Kembalian
