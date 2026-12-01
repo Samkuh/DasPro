@@ -633,17 +633,29 @@ public class HitungBalok_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan dengan input panjang = 4, lebar = 3, dan tinggi = 5:
 
-![Gambar Output Percobaan 5](/week%2014/Foto/HitungBalok_02.PNG)
+![Gambar Output Percobaan 5](/week%2014/Foto/Hitung_Blok.PNG)
 
 * **Pertanyaan 1:** Jalankan program `HitungBalok` versi tanpa fungsi dan versi dengan fungsi menggunakan input panjang = 4, lebar = 3, dan tinggi = 5. Apakah outputnya sama? Uraikan urutan eksekusi pada versi dengan fungsi, mulai dari program dijalankan sampai luas persegi panjang dan volume balok tampil, termasuk saat fungsi `hitungLuas` dipanggil dari dalam `hitungVolume`.
     * **Jawab:** Ya, outputnya sama, yaitu `Luas persegi panjang adalah: 12` dan `Volume Balok Adalah: 60`. Urutan eksekusi pada versi dengan fungsi:
         1. Program dimulai dari `main`; nilai `p = 4`, `l = 3`, `t = 5` dibaca dari keyboard.
-        2. `L = hitungLuas(p, l)` dipanggil, sehingga program melompat ke `hitungLuas(4, 3)`, menghitung 4 * 3 = 12, lalu mengembalikan 12 ke `main`. Nilai `L = 12` dicetak.
-        3. `vol = hitungVolume(t, p, l)` dipanggil, sehingga program melompat ke `hitungVolume(5, 4, 3)` (`tinggi = 5`, `a = 4`, `b = 3`).
-        4. Di dalam `hitungVolume`, dipanggil `hitungLuas(a, b)` = `hitungLuas(4, 3)` yang mengembalikan 12.
-        5. `hitungVolume` menghitung 12 * 5 = 60 lalu mengembalikannya ke `main`. Nilai `vol = 60` dicetak, kemudian program selesai.
+        2. `L = hitungLuas(p, l)` dipanggil, sehingga program melompat ke `hitungLuas(4, 3)`, menghitung 4 * 3 = 12, lalu mengembalikan 12 ke `main`. Nilai `L
+           = 12` dicetak.
+        4. `vol = hitungVolume(t, p, l)` dipanggil, sehingga program melompat ke `hitungVolume(5, 4, 3)` (`tinggi = 5`, `a = 4`, `b = 3`).
+        5. Di dalam `hitungVolume`, dipanggil `hitungLuas(a, b)` = `hitungLuas(4, 3)` yang mengembalikan 12.
+        6. `hitungVolume` menghitung 12 * 5 = 60 lalu mengembalikannya ke `main`. Nilai `vol = 60` dicetak, kemudian program selesai.
 
 * **Pertanyaan 2:** Perhatikan program berikut. Tanpa menjalankannya, tuliskan output program tersebut, lalu jalankan untuk memeriksa jawaban Anda. Jelaskan urutan pemanggilan fungsi yang terjadi pada baris 18 sampai 21.
+    * **Jawab:** Output program:
+8 6 4 2 
+3 1 
+
+ * Urutan pemanggilan pada baris 18 sampai 21:
+        * Baris 18: `kali2(3)` dipanggil, mengembalikan 6, sehingga `a = 6`.
+        * Baris 19: argumen dievaluasi lebih dulu, yaitu `kali2(1)` = 2. Lalu `tambah(6, 2)` dipanggil dan mengembalikan 8, sehingga `b = 8`.
+        * Baris 20: `cetak(8)` dijalankan dengan `i = 8, 6, 4, 2` (berkurang 2 tiap putaran), mencetak `8 6 4 2`, lalu pindah baris.
+        * Baris 21: `tambah(b, -a)` = `tambah(8, -6)` = 2, lalu ditambah 1 menjadi 3. Kemudian `cetak(3)` dijalankan dengan `i = 3, 1`, mencetak `3 1`,
+        lalu pindah baris.
+  
 ```java
 
 public class LacakFungsi {
@@ -672,26 +684,11 @@ public class LacakFungsi {
 
 ```
 
-#### Hasil Running / Screenshot Output
-Berikut adalah contoh tampilan *output* setelah program dijalankan:
-
-![Gambar Output Percobaan 5](/week%2014/Foto/LacakFungsi.PNG)
-
-    * **Jawab:** Output program:
-```
-8 6 4 2 
-3 1 
-```
-      Urutan pemanggilan pada baris 18 sampai 21:
-        * **Baris 18:** `kali2(3)` dipanggil, mengembalikan 6, sehingga `a = 6`.
-        * **Baris 19:** argumen dievaluasi lebih dulu, yaitu `kali2(1)` = 2. Lalu `tambah(6, 2)` dipanggil dan mengembalikan 8, sehingga `b = 8`.
-        * **Baris 20:** `cetak(8)` dijalankan dengan `i = 8, 6, 4, 2` (berkurang 2 tiap putaran), mencetak `8 6 4 2`, lalu pindah baris.
-        * **Baris 21:** `tambah(b, -a)` = `tambah(8, -6)` = 2, lalu ditambah 1 menjadi 3. Kemudian `cetak(3)` dijalankan dengan `i = 3, 1`, mencetak `3 1`, lalu pindah baris.
-
-* **Pertanyaan 3:** Fungsi `hitungVolume` dideklarasikan dengan urutan parameter `(int tinggi, int a, int b)` dan dipanggil dengan `hitungVolume(t, p, l)`. Jika pemanggilan diubah menjadi `hitungVolume(p, l, t)`, apakah hasilnya berbeda? Mengapa? Berikan satu contoh fungsi lain yang hasilnya menjadi salah jika urutan argumennya tertukar. Apakah *compiler* dapat mendeteksi kesalahan tersebut? Bandingkan dengan pemanggilan `Menu(true, "Andi")` di Percobaan 2.
-    * **Jawab:** Hasilnya **tidak berbeda** (tetap 60). Jika dipanggil `hitungVolume(p, l, t)`, maka `tinggi = p`, `a = l`, `b = t`, sehingga volume = (l * t) * p. Perkalian bersifat komutatif, jadi hasilnya tetap sama dengan p * l * t.
-      Contoh fungsi yang hasilnya salah jika urutan argumen tertukar adalah fungsi yang tidak komutatif, misalnya `static int kurang(int a, int b) { return a - b; }`. Pemanggilan `kurang(10, 3)` menghasilkan 7, tetapi `kurang(3, 10)` menghasilkan -7. Contoh lain: `volumeLimasPersegi(int s, int t)`, jika tertukar menjadi t * t * s / 3 yang bernilai salah.
-      *Compiler* **tidak dapat mendeteksi** kesalahan ini karena semua argumennya bertipe `int`, sehingga tipenya tetap cocok dan hanya menjadi kesalahan logika (*logic error*). Berbeda dengan `Menu(true, "Andi")` pada Percobaan 2, yang langsung terdeteksi *error* oleh compiler karena tipe argumen (`boolean`, `String`) tidak sesuai dengan parameter (`String`, `boolean`).
+* **Pertanyaan 3:** Fungsi `hitungVolume` dideklarasikan dengan urutan parameter `(int tinggi, int a, int b)` dan dipanggil dengan `hitungVolume(t, p, l)`.
+  Jika pemanggilan diubah menjadi `hitungVolume(p, l, t)`, apakah hasilnya berbeda? Mengapa? Berikan satu contoh fungsi lain yang hasilnya menjadi salah jika
+  urutan argumennya tertukar. Apakah *compiler* dapat mendeteksi kesalahan tersebut? Bandingkan dengan pemanggilan `Menu(true, "Andi")` di Percobaan 2.
+    * **Jawab:** Tidak, hasil perhitungannya tidak akan berbeda, karena rumus volume balok menggunakan perkalian yang bersifat komutatif (\(p \times l \times
+      t = t \times p \times l\)). Namun, secara logika program, nilai yang masuk ke masing-masing parameter menjadi tertukar.
 
 * **Pertanyaan 4:** Tambahkan fungsi `hitungLuasPermukaanBalok(int p, int l, int t)` yang memanfaatkan fungsi `hitungLuas`. Kemudian gunakan program tersebut untuk menghitung luas permukaan dan volume 3 balok dengan ukuran berbeda. Bandingkan jika hal yang sama dilakukan pada versi tanpa fungsi: versi mana yang kodenya lebih ringkas dan lebih mudah diperbaiki jika ada rumus yang salah? Jelaskan alasannya.
 
@@ -740,15 +737,9 @@ public class HitungBalok_02 {
 
 ```
 
-#### Hasil Running / Screenshot Output
-Berikut adalah contoh tampilan *output* setelah program dijalankan dengan 3 balok berukuran 4x3x5 (luas permukaan 94, volume 60), 2x2x2 (luas permukaan 24, volume 8), dan 6x4x3 (luas permukaan 108, volume 72):
+#### Output Yang Dihasilkan
+![Gambar Output Percobaan 5](/week%2014/Foto/Hitung_Blok_01.PNG)
 
-![Gambar Output Percobaan 5](/week%2014/Foto/HitungBalok_02_02.PNG)
-
-    * **Jawab:** Versi **dengan fungsi** lebih ringkas dan lebih mudah diperbaiki. Alasannya, rumus luas dan volume hanya ditulis satu kali di dalam fungsi dan cukup dipanggil setiap kali dibutuhkan untuk balok ke-1, ke-2, dan ke-3. Jika ada rumus yang salah, perbaikan cukup dilakukan di satu tempat dan otomatis berlaku untuk semua pemanggilan. Pada versi **tanpa fungsi**, rumus harus ditulis ulang (disalin) untuk setiap balok sehingga kode menjadi panjang, dan jika ada rumus yang salah, setiap salinan harus dicari dan diperbaiki satu per satu sehingga rawan ada yang terlewat.
-
-
----
 
 ## 3: TUGAS
 
@@ -874,7 +865,7 @@ public class KubusLimas_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Tugas 1](/week%2014/Foto/KubusLimas_02.PNG)
+![Gambar Output Tugas 1](/week%2014/Foto/Kubus_limas.PNG)
 
 
 ### Tugas 2: Bank Sampah
@@ -967,7 +958,7 @@ public class BankSampah_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Tugas 2](/week%2014/Foto/BankSampah_02.PNG)
+![Gambar Output Tugas 2](/week%2014/Foto/Bank_sampah.PNG)
 
 
 ### Tugas 3: Rekap Laundry Pak Rudi
@@ -1149,7 +1140,12 @@ public class RekapLaundry_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Tugas 3a](/week%2014/Foto/RekapLaundry_02.PNG)
+![Gambar Output Tugas 3a](/week%2014/Foto/rekap_laundry_A_01.PNG)
+
+#### Hasil Running / Screenshot Output
+Berikut adalah contoh tampilan *output* setelah program dijalankan:
+
+![Gambar Output Tugas 3a](/week%2014/Foto/rekap_laundry_A_02.PNG)
 
 #### 3 (b) Kode Program Java (Jumlah Layanan dan Hari dari Input)
 ```java
@@ -1348,7 +1344,12 @@ public class RekapLaundry_B_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Tugas 3b](/week%2014/Foto/RekapLaundry_B_02.PNG)
+![Gambar Output Tugas 3b](/week%2014/Foto/rekap_laundry_B_01.PNG)
+
+#### Hasil Running / Screenshot Output
+Berikut adalah contoh tampilan *output* setelah program dijalankan:
+
+![Gambar Output Tugas 3b](/week%2014/Foto/rekap_laundry_B_02.PNG)
 
 #### KESIMPULAN
 
