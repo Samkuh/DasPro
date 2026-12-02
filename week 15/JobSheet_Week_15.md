@@ -117,7 +117,7 @@ public class Internet_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/week%2014/Foto/kafe.PNG)
+![Gambar Output Percobaan 1](/week%2015/Foto/Internet.PNG)
 
 ### Tugas 2: Rekap Jam Kerja Beberapa Pegawai
 #### Kode Program Java
@@ -260,7 +260,7 @@ public class Pegawai_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/week%2014/Foto/kafe.PNG)
+![Gambar Output Percobaan 1](/week%2015/Foto/Pegawai.PNG)
 
 ### Tugas 3: Rekap Nilai Mahasiswa Menggunakan Function
 #### Kode Program Java
@@ -361,4 +361,4 @@ public class NilaiMhs_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/week%2014/Foto/kafe.PNG)
+![Gambar Output Percobaan 1](/week%2015/Foto/NilaiMhs.PNG)
