@@ -25,7 +25,7 @@ public class Internet_02 {
         System.out.println("Jumlah Gagal: " + ujiGagal);
 
         double rataData = hitungRata(data[i]);
-        System.out.println("Rata Data: " + rataData);
+        System.out.println("Rata Data: " + rataData + " Mbps");
 
         status(rataData);
         System.out.println();
