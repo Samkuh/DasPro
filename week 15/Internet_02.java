@@ -39,7 +39,7 @@ public class Internet_02 {
         for (int i = 0; i < jmlPelanggan; i++) {
             System.out.println("Pelanggan Ke- " + (i + 1));
             for (int j = 0; j < jmlUji; j++) {
-                System.out.print("Masukkan Hasil Uji Ke- " + (j + 1) + "( Gagal = 0 ) : ");
+                System.out.print("Masukkan Hasil Uji Ke- " + (j + 1) + " ( Gagal = 0 ) : ");
                 dataWifi[i][j] = sc.nextInt();
             }
         }
