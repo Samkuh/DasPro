@@ -22,7 +22,7 @@ Berikut adalah tujuan pelaksanaan praktikum pada bab ini:
 #### Kode Program Java
 ```java
 
-import jaav.util.Scanner;
+import java.util.Scanner;
 
 public class Rekursif {
 
