@@ -53,7 +53,7 @@ public class Rekursif {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/week%2015/Foto/Internet.PNG)
+![Gambar Output Percobaan 1](/week%2016/Foto/Rekursif_1.PNG)
 
 ###  Percobaan 2: Fungsi Perpangkatan secara Rekursif
 #### Kode Program Java
@@ -88,7 +88,7 @@ public class Rekursif_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/week%2015/Foto/Internet.PNG)
+![Gambar Output Percobaan 1](/week%2016/Foto/Rekursif_2.PNG)
 
 ### Percobaan 3: Perhitungan Saldo Investasi secara Rekursif
 #### Kode Program Java
@@ -124,6 +124,9 @@ public class Rekursif_03 {
 
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
+
+![Gambar Output Percobaan 1](/week%2016/Foto/Rekursif_3.PNG)
+
 
 
 ## 3 Tugas
@@ -188,7 +191,7 @@ public class Tugas_01 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/week%2015/Foto/Internet.PNG)
+![Gambar Output Percobaan 1](/week%2016/Foto/Rekursif_Tugas_1.PNG)
 
 ### Tugas 2: Toko Diskon
 #### Kode Program Java
@@ -230,8 +233,6 @@ public class Tugas_02 {
 #### Hasil Running / Screenshot Output
 Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
-![Gambar Output Percobaan 1](/week%2015/Foto/Pegawai.PNG)
+![Gambar Output Percobaan 1](/week%2016/Foto/Rekursif_Tugas_2.PNG)
 
-
-![Gambar Output Percobaan 1](/week%2015/Foto/NilaiMhs.PNG)
 
