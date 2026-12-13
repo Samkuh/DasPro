@@ -55,6 +55,9 @@ Berikut adalah contoh tampilan *output* setelah program dijalankan:
 
 ![Gambar Output Percobaan 1](/week%2016/Foto/Rekursif_1.PNG)
 
+* **Pertanyaan 1:** ?
+    * **Jawab:** .
+
 ###  Percobaan 2: Fungsi Perpangkatan secara Rekursif
 #### Kode Program Java
 ```java
