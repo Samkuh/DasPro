@@ -10,7 +10,7 @@ public class Rekursif_03 {
         System.out.print("Lamanya Investasi ( Tahun ): ");
         int tahun = sc.nextInt();
 
-        System.out.println("Julah Saldo Setelah " + tahun + " tahun: ");
+        System.out.println("Jumlah Saldo Setelah " + tahun + " tahun: ");
         System.out.print(hitungLaba(saldo, tahun));
     }
 
