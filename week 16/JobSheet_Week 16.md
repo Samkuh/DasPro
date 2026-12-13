@@ -344,7 +344,7 @@ Berikut adalah contoh tampilan *output* setelah program dijalankan:
 | Bagian | Kode | Kegunaan |
 |---|---|---|
 | **Base Case** | `if (tahun == 0) { return (saldo); }` | Kondisi berhenti. Jika lama investasi sudah 0 tahun, tidak ada laba tambahan, sehingga fungsi langsung mengembalikan saldo apa adanya dan rekursi berhenti. |
-| **Recursion Call** | `return (1.10 * hitungLaba(saldo, tahun - 1));` | Fungsi memanggil dirinya sendiri dengan `tahun` dikurangi 1, lalu hasilnya dikalikan `1.10` (saldo + laba 10%) untuk satu tahun. Pengurangan `tahun` membuat pemanggilan semakin dekat ke base case. |
+| **Recursion Call** | `return (1.11 * hitungLaba(saldo, tahun - 1));` | Fungsi memanggil dirinya sendiri dengan `tahun` dikurangi 1, lalu hasilnya dikalikan `1.11` (saldo + laba 11%) untuk satu tahun. Pengurangan `tahun` membuat pemanggilan semakin dekat ke base case. |
 
 ---
 
@@ -355,21 +355,21 @@ Berikut adalah contoh tampilan *output* setelah program dijalankan:
 **Fase ekspansi:**
 
 ```text
-hitungLaba(100000, 3) = 1.10 * hitungLaba(100000, 2)
-hitungLaba(100000, 2) = 1.10 * hitungLaba(100000, 1)
-hitungLaba(100000, 1) = 1.10 * hitungLaba(100000, 0)
+hitungLaba(100000, 3) = 1.11 * hitungLaba(100000, 2)
+hitungLaba(100000, 2) = 1.11 * hitungLaba(100000, 1)
+hitungLaba(100000, 1) = 1.11 * hitungLaba(100000, 0)
 hitungLaba(100000, 0) = 100000        <-- Base Case (tahun = 0)
 ```
 
 **Fase substitusi:**
 
 ```text
-hitungLaba(100000, 1) = 1.10 * 100000 = 110000
-hitungLaba(100000, 2) = 1.10 * 110000 = 121000
-hitungLaba(100000, 3) = 1.10 * 121000 = 133100
+hitungLaba(100000, 1) = 1.11 * 100000 = 111000
+hitungLaba(100000, 2) = 1.11 * 111000 = 123210
+hitungLaba(100000, 3) = 1.11 * 123210 = 136763.1
 ```
 
-**Hasil pemeriksaan:** program menampilkan `133100.00000000003`. Selisih `0.00000000003` terjadi karena tipe `double` menyimpan bilangan desimal secara pendekatan (*floating point*). Secara nilai, saldo setelah 3 tahun adalah **Rp133.100**, sesuai dengan trace di atas.
+**Hasil pemeriksaan:** program menampilkan `136763.10000000003`. Selisih `0.00000000003` terjadi karena tipe `double` menyimpan bilangan desimal secara pendekatan (*floating point*). Secara nilai, saldo setelah 3 tahun adalah **Rp136.763,10**, sesuai dengan trace di atas.
 
 ---
 
@@ -380,7 +380,7 @@ hitungLaba(100000, 3) = 1.10 * 121000 = 133100
 | Pemanggilan | Prediksi | Hasil Program | Penjelasan |
 |---|:-:|:-:|---|
 | `hitungLaba(100000, 0)` | 100000 | `100000.0` | `tahun == 0` sehingga masuk base case dan mengembalikan saldo awal tanpa laba. |
-| `hitungLaba(100000, 1)` | 110000 | `110000.00000000001` | `1.10 * hitungLaba(100000, 0)` = `1.10 * 100000` = 110000 (laba 1 tahun sebesar 10%). |
+| `hitungLaba(100000, 1)` | 111000 | `111000.00000000001` | `1.11 * hitungLaba(100000, 0)` = `1.11 * 100000` = 111000 (laba 1 tahun sebesar 11%). |
 
 Hasil program sesuai dengan prediksi (selisih sangat kecil pada angka desimal disebabkan oleh pembulatan tipe `double`).
 
