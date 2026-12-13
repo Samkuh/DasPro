@@ -322,7 +322,7 @@ public class Rekursif_03 {
     if (tahun == 0) {
         return (saldo);
     } else {
-        return (1.10 * hitungLaba(saldo, tahun - 1));
+        return (1.11 * hitungLaba(saldo, tahun - 1));
     }
 
     }
